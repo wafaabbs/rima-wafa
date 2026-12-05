@@ -46,31 +46,24 @@
       .catch(function () { return null; });
   }
 
-  function insert(row, retry) {
+  function insert(row) {
     return client.from('site_monitor').insert(row).then(function (result) {
-      // Kolom lokasi belum ada (SQL terbaru belum dijalankan): tetap catat tanpa lokasi.
-      if (result.error && retry && 'country' in row) {
-        delete row.country; delete row.country_code; delete row.region; delete row.city;
-        return insert(row, false);
-      }
       if (result.error) console.warn('Monitoring belum tersambung:', result.error.message);
     }).catch(function (error) { console.warn('Monitoring gagal:', error); });
   }
 
+  // Hanya pengunjung dari Indonesia yang dicatat; lokasi luar negeri/tidak diketahui dilewati.
   function record(type, message) {
-    var row = {
-      event_type: type,
-      session_id: session,
-      page: location.pathname.slice(0, 180),
-      message: message ? String(message).slice(0, 500) : null
-    };
-    if (type !== 'view') return insert(row, false);
     return lookupGeo().then(function (geo) {
-      if (geo) {
-        row.country = geo.country; row.country_code = geo.country_code;
-        row.region = geo.region; row.city = geo.city;
-      }
-      return insert(row, true);
+      if (!geo || String(geo.country_code || '').toUpperCase() !== 'ID') return;
+      return insert({
+        event_type: type,
+        session_id: session,
+        page: location.pathname.slice(0, 180),
+        message: message ? String(message).slice(0, 500) : null,
+        country: geo.country, country_code: 'ID',
+        region: geo.region, city: geo.city
+      });
     });
   }
 
