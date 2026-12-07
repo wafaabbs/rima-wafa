@@ -424,6 +424,16 @@ body.rw-menu-on .elementor-element.elementor-element-3d9a2f {
   color: var(--rw-muted);
 }
 
+.elementor-28049 .elementor-element.elementor-element-1b263fac > .elementor-widget-container {
+  margin: 10px 0 12px;
+}
+
+@media (min-width: 768px) {
+  .elementor-28049 .elementor-element.elementor-element-1b263fac .elementor-heading-title {
+    font-size: 18px;
+  }
+}
+
 @media (max-width: 767px) {
   .elementor-28049 .elementor-element.elementor-element-1b263fac .elementor-heading-title {
     width: 100%;
