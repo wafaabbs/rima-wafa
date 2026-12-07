@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git push *)",
+      "Bash(sed -i -e 's/foto_ayat_section\\\\.webp/__F2__/g' -e 's/foto_wanita\\\\.webp/__F3__/g' -e 's/foto_pria\\\\.webp/__F4__/g' -e 's/__F2__/foto_wanita.webp/g' -e 's/__F3__/foto_pria.webp/g' -e 's/__F4__/foto_ayat_section.webp/g' assets/css/halaman.css)",
+      "Bash(git diff *)",
+      "Bash(grep -oE '[^ ]{0,40}\\\\.webp[^ ]{0,3}')",
+      "Bash(git commit -m ' *)",
+      "Bash(curl -s https://rima-wafa.my.id/index.html)",
+      "Bash(curl -sI https://rima-wafa.my.id/assets/css/halaman.css)"
+    ]
+  }
+}
