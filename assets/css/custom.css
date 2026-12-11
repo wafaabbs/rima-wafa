@@ -14,6 +14,16 @@
   opacity: .65;
 }
 
+/* penutup Our Story: doa */
+.story-closing {
+  margin-top: 22px;
+  padding: 0 16px;
+}
+
+.elementor-28049 .elementor-element.story-closing .elementor-heading-title {
+  font-style: italic;
+}
+
 /* monogram section Ar-Rum: nama lengkap, tetap satu baris */
 .elementor-28049 .elementor-element.elementor-element-4b6b728e .elementor-heading-title,
 .elementor-28049 .elementor-element.elementor-element-591191a3 .elementor-heading-title {
