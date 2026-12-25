@@ -27,7 +27,8 @@
       return;
     }
     naturalSize(m[1]).then(function (img) {
-      var box = el.getBoundingClientRect();
+      // offsetWidth/Height: ukuran asli, tidak ikut mengecil saat animasi masuk
+      var box = { width: el.offsetWidth, height: el.offsetHeight };
       if (!img || !box.width || !box.height) return;
 
       var ratio = (img.w / img.h) / (box.width / box.height);
@@ -38,8 +39,9 @@
       var cw = img.w * scale, ch = img.h * scale;
       el.style.setProperty('--kb-s0', (cw * ZOOM).toFixed(1) + 'px ' + (ch * ZOOM).toFixed(1) + 'px');
       el.style.setProperty('--kb-s1', cw.toFixed(1) + 'px ' + ch.toFixed(1) + 'px');
-      el.style.setProperty('--kb-p0', '50% 50%');
-      el.style.setProperty('--kb-p1', '50% 50%');
+      var fokus = getComputedStyle(el).getPropertyValue('--foto-fokus').trim() || '50% 50%';
+      el.style.setProperty('--kb-p0', fokus);
+      el.style.setProperty('--kb-p1', fokus);
       el.classList.add('rw-kb');
     });
   }

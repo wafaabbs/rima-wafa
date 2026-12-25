@@ -49,6 +49,12 @@
   animation: rw-kb 8s ease-in-out infinite alternate;
 }
 
+/* Cover belakang: geser fokus ke kanan supaya kedua wajah terlihat di layar HP */
+.elementor-28049 .elementor-element.elementor-element-5b531cf6 > .elementor-element-populated > .elementor-background-overlay {
+  --foto-fokus: 68% 50%;
+  background-position: 68% 100%;
+}
+
 @keyframes rw-kb {
   from { background-size: var(--kb-s0); background-position: var(--kb-p0); }
   to   { background-size: var(--kb-s1); background-position: var(--kb-p1); }
