@@ -55,6 +55,13 @@
   background-position: 68% 100%;
 }
 
+/* Foto Rima & Wafa: zoom selalu jalan di semua layar, kepala tetap di dalam bingkai */
+.elementor-28049 .elementor-element.elementor-element-754ddeb2 > .elementor-element-populated > .elementor-background-overlay,
+.elementor-28049 .elementor-element.elementor-element-5979ee71 > .elementor-element-populated > .elementor-background-overlay {
+  --foto-zoom: selalu;
+  --foto-fokus: 50% 0%;
+}
+
 @keyframes rw-kb {
   from { background-size: var(--kb-s0); background-position: var(--kb-p0); }
   to   { background-size: var(--kb-s1); background-position: var(--kb-p1); }
@@ -62,6 +69,56 @@
 
 @media (prefers-reduced-motion: reduce) {
   .rw-kb { animation: none; }
+}
+
+/* ---------- Save The Date: kotak pembungkus, gaya sama dengan kartu Akad & Resepsi ---------- */
+.elementor-28049 .elementor-element.elementor-element-5784a358 {
+  --spacer-size: 50px;
+}
+
+.elementor-28049 .elementor-element.elementor-element-2f849610 > .elementor-element-populated {
+  padding: 50px 28px 30px;
+  border-radius: 20px;
+  background: linear-gradient(rgba(255, 252, 243, .5), rgba(255, 252, 243, .5)), url("../foto/icon8.webp") center / cover no-repeat;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, .5);
+}
+
+.elementor-28049 .elementor-element.elementor-element-2f849610 > .elementor-element-populated::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px solid #fff;
+  border-radius: 20px;
+  background: rgba(255, 252, 243, .93);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, .5);
+}
+
+.elementor-28049 .elementor-element.elementor-element-62a5fd79 .elementor-heading-title,
+.elementor-28049 .elementor-element.elementor-element-51980d9 .elementor-heading-title {
+  color: #000;
+}
+
+.elementor-28049 .elementor-element.elementor-element-16365e49 .wpkoi-elements-countdown-item > div {
+  background: #B09B7B;
+  border-color: #B09B7B;
+}
+
+.elementor-28049 .elementor-element.elementor-element-16365e49 .wpkoi-elements-countdown-digits,
+.elementor-28049 .elementor-element.elementor-element-16365e49 .wpkoi-elements-countdown-label {
+  color: #fff;
+}
+
+.elementor-28049 .elementor-element.elementor-element-6bca0e28 .elementor-button {
+  background-color: #B09B7B;
+  border-radius: 50px;
+  color: #fff;
+  fill: #fff;
+}
+
+@media (max-width: 767px) {
+  .elementor-28049 .elementor-element.elementor-element-62a5fd79 .elementor-heading-title {
+    font-size: 34px;
+  }
 }
 
 /* ---------- Menu navigasi bawah ---------- */

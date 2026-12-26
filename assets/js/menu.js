@@ -43,7 +43,8 @@
 
   function update() {
     ticking = false;
-    var line = window.innerHeight * 0.4;
+    // dibatasi 240px supaya section pendek (Doa) tidak kalah oleh section di bawahnya
+    var line = Math.min(window.innerHeight * 0.4, 240);
     var pick = entries[0];
     for (var i = 0; i < entries.length; i++) {
       if (entries[i].sec.getBoundingClientRect().top <= line) pick = entries[i];

@@ -33,7 +33,8 @@
 
       var ratio = (img.w / img.h) / (box.width / box.height);
       el.classList.remove('rw-kb');
-      if (ratio < MISMATCH && ratio > 1 / MISMATCH) return;
+      var selalu = getComputedStyle(el).getPropertyValue('--foto-zoom').trim() === 'selalu';
+      if (!selalu && ratio < MISMATCH && ratio > 1 / MISMATCH) return;
 
       var scale = Math.max(box.width / img.w, box.height / img.h);
       var cw = img.w * scale, ch = img.h * scale;
