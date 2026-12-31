@@ -69,6 +69,8 @@
 
   record('view', null);
   window.addEventListener('error', function (event) {
+    // Disuntikkan browser bawaan aplikasi (WebView), bukan kode situs ini.
+    if (/WebViewJavascriptBridge/.test(event.message || '')) return;
     record('error', (event.message || 'JavaScript error') +
       (event.filename ? ' — ' + event.filename.split('/').pop() : '') +
       (event.lineno ? ':' + event.lineno : ''));

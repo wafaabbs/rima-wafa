@@ -133,6 +133,14 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Beau+Rivage&family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"></noscript>
 <link rel='stylesheet' id='elementor-icons-ekiticons-css' href='assets/vendor/wp-content/plugins/elementskit-lite/modules/elementskit-icon-pack/assets/css/ekiticons.css' media='all' />
 <script src="assets/vendor/wp-includes/js/jquery/jquery.min.js" id="jquery-core-js"></script>
+<script id="rw-jquery-retry-js">
+// Koneksi tamu kadang putus saat mengunduh jQuery: coba sekali lagi sebelum skrip lain jalan.
+window.jQuery || document.write('<script src="assets/vendor/wp-includes/js/jquery/jquery.min.js?retry=1"><\/script>');
+</script>
+<script id="rw-jquery-fallback-js">
+// Kalau tetap gagal, tampilkan elemen yang biasanya dimunculkan oleh animasi Elementor.
+window.jQuery || document.write('<style>.elementor-invisible{visibility:visible!important}</style>');
+</script>
 <script src="assets/vendor/wp-includes/js/jquery/jquery-migrate.min.js" id="jquery-migrate-js"></script>
 <script src="assets/vendor/wp-content/plugins/eltemplate/public/js/eltemplate-public.js" id="eltemplate-js"></script>
 <script src="assets/vendor/wp-content/plugins/elementor/assets/lib/font-awesome/js/v4-shims.min.js" id="font-awesome-4-shim-js"></script>
