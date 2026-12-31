@@ -52,6 +52,22 @@
     }).catch(function (error) { console.warn('Monitoring gagal:', error); });
   }
 
+  // Nama tamu ada di URL (?to=Nama, #Nama, /Nama), jadi URL tidak boleh ikut tercatat.
+  function fileLabel(url) {
+    var file = String(url).split(/[?#]/)[0].split('/').pop();
+    return /\.m?js$/i.test(file) ? file : 'halaman';
+  }
+  function scrub(text) {
+    var out = String(text).replace(/(?:https?|blob|file):[^\s"'<>)]+/gi, fileLabel);
+    var guest = window.RW_GUEST || '';
+    if (guest.length < 3) return out;
+    [guest, encodeURIComponent(guest)].forEach(function (name) {
+      var pattern = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ |%20/g, '(?:[-_+\\s]|%20)+');
+      out = out.replace(new RegExp(pattern, 'gi'), '[tamu]');
+    });
+    return out;
+  }
+
   // Hanya pengunjung dari Indonesia yang dicatat; lokasi luar negeri/tidak diketahui dilewati.
   function record(type, message) {
     return lookupGeo().then(function (geo) {
@@ -59,8 +75,8 @@
       return insert({
         event_type: type,
         session_id: session,
-        page: location.pathname.slice(0, 180),
-        message: message ? String(message).slice(0, 500) : null,
+        page: '/',
+        message: message ? scrub(message).slice(0, 500) : null,
         country: geo.country, country_code: 'ID',
         region: geo.region, city: geo.city
       });
@@ -72,7 +88,7 @@
     // Disuntikkan browser bawaan aplikasi (WebView), bukan kode situs ini.
     if (/WebViewJavascriptBridge/.test(event.message || '')) return;
     record('error', (event.message || 'JavaScript error') +
-      (event.filename ? ' — ' + event.filename.split('/').pop() : '') +
+      (event.filename ? ' — ' + fileLabel(event.filename) : '') +
       (event.lineno ? ':' + event.lineno : ''));
   });
   window.addEventListener('unhandledrejection', function (event) {
