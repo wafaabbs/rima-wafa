@@ -67,8 +67,10 @@
     return n;
   }
 
-  function byLikesThenNewest(a, b) {
-    return (b.like_count - a.like_count) || (new Date(b.created_at) - new Date(a.created_at));
+  // Paling relevan: yang hadir dulu, lalu suka terbanyak, lalu terbaru.
+  function byRelevance(a, b) {
+    return ((b.attendance === 'hadir') - (a.attendance === 'hadir')) ||
+      (b.like_count - a.like_count) || (new Date(b.created_at) - new Date(a.created_at));
   }
 
   function byOldest(a, b) {
@@ -169,7 +171,7 @@
 
   function render() {
     var all = Array.from(wishes.values());
-    var tops = all.filter(function (w) { return !w.parent_id; }).sort(byLikesThenNewest);
+    var tops = all.filter(function (w) { return !w.parent_id; }).sort(byRelevance);
     var replies = {};
     all.forEach(function (w) {
       if (w.parent_id) (replies[w.parent_id] = replies[w.parent_id] || []).push(w);
