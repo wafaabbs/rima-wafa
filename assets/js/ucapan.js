@@ -67,9 +67,14 @@
     return n;
   }
 
-  // Paling relevan: yang hadir dulu, lalu suka terbanyak, lalu terbaru.
+  // Paling relevan: hadir, masih ragu, tidak hadir, tanpa konfirmasi; lalu suka terbanyak, lalu terbaru.
+  var ATTEND_RANK = { hadir: 0, ragu: 1, tidak_hadir: 2 };
+  function attendRank(w) {
+    return w.attendance in ATTEND_RANK ? ATTEND_RANK[w.attendance] : 3;
+  }
+
   function byRelevance(a, b) {
-    return ((b.attendance === 'hadir') - (a.attendance === 'hadir')) ||
+    return (attendRank(a) - attendRank(b)) ||
       (b.like_count - a.like_count) || (new Date(b.created_at) - new Date(a.created_at));
   }
 
